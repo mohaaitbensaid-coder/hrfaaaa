@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Palette - Premium Specification */
+    --color-dark-navy: #040D12;
+    /* Deepest Background */
+    --color-electric-blue: #0B192C;
+    /* Card Secondary */
+    --color-slate-blue: #1E3E62;
+    /* Interactive BG */
+    --color-steel-grey: #4A5C6A;
+    /* Borders */
+    --color-silver: #9BA8AB;
+    /* Text/Icons */
+    --color-neutral-light: #E0E0E0;
+    /* Secondary Text */
+    --color-white: #FFFFFF;
+
+    /* Dynamic Accents */
+    --color-accent: #00A8E8;
+    /* Bright Blue */
+    --color-accent-deep: #0077B6;
+    --color-brand-blue: #0056b3;
+    /* Professional Logo Blue */
+    --color-accent-glow: rgba(0, 168, 232, 0.4);
+    --color-success: #00D1B2;
+    --color-warning: #FFB300;
+    --color-danger: #FF3860;
+
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: 12px;
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    /* Fonts */
+    --font-arabic: 'Cairo', sans-serif;
+    --font-english: 'Outfit', sans-serif;
+
+    /* Spacing & Sizing */
+    --nav-height: 80px;
+    --sidebar-width: 280px;
+    --border-radius-xl: 32px;
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --transition-smooth: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Standardized padding */
+    --section-padding: 100px 0;
+}
+
+[lang="ar"] {
+    --font-main: var(--font-arabic);
+}
+
+[lang="en"] {
+    --font-main: var(--font-english);
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-dark-navy);
+    color: var(--color-white);
+    margin: 0;
+}

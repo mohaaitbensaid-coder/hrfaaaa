@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | HRFA.MA</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
+    <!-- SEO & Open Graph -->
+    <meta name="description" content="إدارة طلباتك والبحث عن أفضل الحرفيين في سوق حرفة.">
+    <meta property="og:title" content="لوحة تحكم الزبون | hrfa.ma">
+    <meta property="og:description" content="سوق حرفة - منصتك المفضلة للحصول على خدمات احترافية.">
+    <meta property="og:image" content="../assets/og-image.jpg">
+    <meta property="og:url" content="https://hrfa.ma/pages/client-dashboard">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- 1. شريط التنقل (Navbar) -->
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="main-content" style="margin-top: calc(var(--nav-height) + 20px);">
+        <div class="container">
+
+            <!-- 2. قسم الترحيب والبحث (Hero Search) -->
+            <section class="hero-search text-center">
+                <h1 data-i18n="client_welcome_title"
+                    style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px; font-weight: 800;">مرحباً بك في سوق
+                    حرفة</h1>
+
+                <div class="smart-search-bar">
+                    <div style="flex: 2; display: flex; align-items: center; padding-inline: 20px;">
+                        <i class="fas fa-tools" style="color: var(--color-accent); margin-inline: 10px;"></i>
+                        <input type="text" id="service-input" data-i18n-placeholder="search_placeholder"
+                            placeholder="شنو هي الخدمة اللي كتقلب عليها؟">
+                    </div>
+                    <div
+                        style="flex: 1; border-inline-start: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; padding: 0 15px;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--color-accent); margin-inline: 10px;"></i>
+                        <select id="city-select">
+                            <option value="" data-i18n="city_placeholder">اختر المدينة</option>
+                            <option value="casablanca" data-i18n="city_casablanca">الدار البيضاء (Casablanca)</option>
+                            <option value="rabat" data-i18n="city_rabat">الرباط (Rabat)</option>
+                            <option value="marrakech" data-i18n="city_marrakech">مراكش (Marrakech)</option>
+                            <option value="fes" data-i18n="city_fes">فاس (Fes)</option>
+                            <option value="tangier" data-i18n="city_tangier">طنجة (Tangier)</option>
+                            <option value="agadir" data-i18n="city_agadir">أكادير (Agadir)</option>
+                            <option value="meknes" data-i18n="city_meknes">مكناس (Meknes)</option>
+                            <option value="oujda" data-i18n="city_oujda">وجدة (Oujda)</option>
+                            <option value="kenitra" data-i18n="city_kenitra">القنيطرة (Kenitra)</option>
+                            <option value="tetouan" data-i18n="city_tetouan">تطوان (Tetouan)</option>
+                            <option value="safi" data-i18n="city_safi">آسفي (Safi)</option>
+                            <option value="mohammadia" data-i18n="city_mohammadia">المحمدية (Mohammedia)</option>
+                            <option value="eljadida" data-i18n="city_eljadida">الجديدة (El Jadida)</option>
+                            <option value="benimellal" data-i18n="city_benimellal">بني ملال (Beni Mellal)</option>
+                            <option value="nador" data-i18n="city_nador">الناظور (Nador)</option>
+                        </select>
+                    </div>
+                    <button id="hero-search-btn" class="search-btn-circle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- NEW: Request Service CTA (Glopo-style) -->
+                <div class="cta-banner glass-card"
+                    style="margin-top: 40px; padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(135deg, rgba(0, 168, 232, 0.1) 0%, rgba(0, 209, 178, 0.05) 100%); border: 1px solid rgba(0, 168, 232, 0.2);">
+                    <div style="text-align: right;">
+                        <h4 style="font-size: 1.4rem; margin-bottom: 5px;" data-i18n="cta_request_title">باقي ماقيتي
+                            الحرفي المناسب؟</h4>
+                        <p style="color: var(--color-silver); font-size: 0.95rem;" data-i18n="cta_request_subtitle">نشر
+                            طلب خدمة وخلي الحرفيين هما اللي يتواصلو معاك.</p>
+                    </div>
+                    <a href="request-service.html" class="btn btn-accent" style="padding: 15px 30px;"
+                        data-i18n="cta_request_btn">نشر طلب دابا</a>
+                </div>
+            </section>
+
+            <!-- 3. تصنيفات الحرف (Service Categories) -->
+            <section class="service-categories" style="margin-bottom: 60px;">
+                <h3 class="quick-categories-title" data-i18n="cat_title" style="margin-bottom: 25px;">
+                    <i class="fas fa-th-large" style="color: var(--color-accent); margin-inline-end: 10px;"></i>
+                    التصنيفات المميزة
+                </h3>
+                <div class="category-grid">
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=plumbing'">
+                        <div class="icon-box" style="background: rgba(56, 189, 248, 0.1);"><i class="fas fa-faucet"
+                                style="color: #38bdf8;"></i></div>
+                        <p data-i18n="cat_plumbing">رصيص</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Plomberie)</span>
+                    </div>
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=electrician'">
+                        <div class="icon-box" style="background: rgba(251, 191, 36, 0.1);"><i class="fas fa-plug"
+                                style="color: #fbbf24;"></i></div>
+                        <p data-i18n="cat_electrician">تريسيان</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Électricité)</span>
+                    </div>
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=carpenter'">
+                        <div class="icon-box" style="background: rgba(168, 85, 247, 0.1);"><i class="fas fa-hammer"
+                                style="color: #a855f7;"></i></div>
+                        <p data-i18n="cat_carpenter">نجار</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Menuiserie)</span>
+                    </div>
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=painter'">
+                        <div class="icon-box" style="background: rgba(16, 185, 129, 0.1);"><i
+                                class="fas fa-paint-roller" style="color: #10b981;"></i></div>
+                        <p data-i18n="cat_painter">صباغ</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Peinture)</span>
+                    </div>
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=tiler'">
+                        <div class="icon-box" style="background: rgba(234, 88, 12, 0.1);"><i class="fas fa-border-all"
+                                style="color: #ea580c;"></i></div>
+                        <p data-i18n="cat_tiler">زليجي</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Zellige)</span>
+                    </div>
+                    <div class="category-card glass-card" onclick="window.location.href='search-results.html?cat=hvac'">
+                        <div class="icon-box" style="background: rgba(6, 182, 212, 0.1);"><i class="fas fa-snowflake"
+                                style="color: #06b6d4;"></i></div>
+                        <p data-i18n="cat_hvac">تبريد وتكييف</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Clim)</span>
+                    </div>
+                    <div class="category-card glass-card"
+                        onclick="window.location.href='search-results.html?cat=cleaner'">
+                        <div class="icon-box" style="background: rgba(255, 71, 87, 0.1);"><i class="fas fa-broom"
+                                style="color: #ff4757;"></i></div>
+                        <p data-i18n="cat_cleaner">تنظيف</p>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">(Nettoyage)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. الحرفيين المميزين (Featured Artisans) -->
+            <section class="featured-artisans" style="margin-bottom: 80px;">
+                <h3 class="quick-categories-title" data-i18n="featured_artisans_title" style="margin-bottom: 25px;">
+                    <i class="fas fa-star" style="color: #ffb300; margin-inline-end: 10px;"></i>
+                    حرفيين مميزين ف مدينتك
+                </h3>
+                <div class="artisan-grid" id="featured-artisans-list"></div>
+            </section>
+
+            <!-- 5. النشاط الأخير (Recent Activity) -->
+            <section class="request-history" style="margin-bottom: 60px;">
+                <h3 class="quick-categories-title" data-i18n="my_history_title" style="margin-bottom: 25px;">
+                    <i class="fas fa-history" style="color: var(--color-accent); margin-inline-end: 10px;"></i>
+                    سجل طلباتي
+                </h3>
+                <div class="glass-card" style="padding: 24px; overflow-x: auto; text-align: start;">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="history_craft">الحرفي</th>
+                                <th data-i18n="history_date">التاريخ</th>
+                                <th data-i18n="history_status">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-content">
+                            <tr>
+                                <td>سعيد الصباغ</td>
+                                <td class="text-silver">2026-01-29</td>
+                                <td><span class="status-badge status-paid" data-i18n="status_paid">خالس</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- JS Files -->
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.getElementById('featured-artisans-list');
+            const mockArtisans = [
+                { id: 1, name: 'سعيد الصباغ', city: 'الدار البيضاء', specialty: 'صباغ', rating: '5.0', initials: 'SP', color: '00D1B2' },
+                { id: 2, name: 'أمين التريسيان', city: 'الرباط', specialty: 'كهربائي', rating: '4.9', initials: 'AE', color: 'fbbf24' },
+                { id: 3, name: 'فاطمة النظافة', city: 'مراكش', specialty: 'تنظيف', rating: '4.8', initials: 'FC', color: 'ff4757' },
+                { id: 4, name: 'ياسين الرصايص', city: 'طنجة', specialty: 'رصيص', rating: '4.7', initials: 'YP', color: '38bdf8' },
+                { id: 5, name: 'حسن النجار', city: 'فاس', specialty: 'نجار', rating: '4.9', initials: 'HW', color: 'a855f7' },
+                { id: 6, name: 'كريم الزليجي', city: 'أكادير', specialty: 'زليجي', rating: '4.6', initials: 'KT', color: 'ea580c' }
+            ];
+
+            setTimeout(() => {
+                list.innerHTML = mockArtisans.map(art => `
+                    <div class="artisan-card glass-card" style="position: relative;">
+                        ${art.id < 4 ? `<div class="verified-badge-top"><i class="fas fa-check-circle"></i> MOUTHOUQ</div>` : ''}
+                        <div class="artisan-header" style="justify-content: space-between; align-items: center;">
+                            <div class="artisan-info" style="text-align: right;">
+                                <h3 style="font-size: 1.3rem; margin-bottom: 5px;">${art.name}</h3>
+                                <p style="color: var(--color-silver); font-size: 0.9rem;">
+                                    <i class="fas fa-map-marker-alt" style="margin-inline-start: 5px; color: var(--color-accent);"></i> ${art.city}
+                                </p>
+                                <div style="display: flex; align-items: center; gap: 5px; margin-top: 8px;">
+                                    <span style="font-weight: 700; font-size: 0.9rem;">${art.rating}</span>
+                                    <i class="fas fa-star" style="color: #ffb300; font-size: 0.8rem;"></i>
+                                </div>
+                            </div>
+                            <div class="artisan-avatar" style="width: 70px; height: 70px; border-radius: 50%; background: #${art.color}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; color: white; border: 3px solid rgba(255,255,255,0.1); box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                                ${art.initials}
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; margin-top: 30px;">
+                            <button class="btn btn-accent" style="flex: 1.2; padding: 10px; font-size: 0.9rem;" onclick="window.location.href='request-service.html?artisan=${art.id}'">
+                                <i class="fas fa-calendar-check"></i> <span data-i18n="hire_btn">طلب الخدمة</span>
+                            </button>
+                            <button class="btn btn-outline" style="flex: 0.8; padding: 10px; font-size: 0.9rem; border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);" onclick="window.location.href='profile.html?id=${art.id}'">
+                                <span data-i18n="view_profile">الملف</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (window.updateContent) window.updateContent();
+            }, 600);
+        });
+    </script>
+
+    <script>
+        document.getElementById('hero-search-btn').addEventListener('click', () => {
+            const query = document.getElementById('service-input').value;
+            const city = document.getElementById('city-select').value;
+            window.location.href = `search-results.html?q=${encodeURIComponent(query)}&city=${encodeURIComponent(city)}`;
+        });
+    </script>
+</body>
+
+</html>

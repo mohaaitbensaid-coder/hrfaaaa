@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | HRFA.MA</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .chart-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 200px;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--color-accent), var(--color-success));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            min-height: 20px;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+            transform: translateY(-5px);
+        }
+
+        .chart-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--color-silver);
+            white-space: nowrap;
+        }
+
+        .chart-bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            white-space: nowrap;
+        }
+
+        .request-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .request-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .request-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .quick-action-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .quick-action-btn i {
+            font-size: 2rem;
+            color: var(--color-accent);
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-stars {
+            color: #ffb300;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="main-content" style="padding: 40px; margin-top: var(--nav-height);">
+        <div class="container">
+            <!-- Header -->
+            <header class="dashboard-header" style="margin-bottom: 50px;">
+                <h1 id="user-welcome-name" data-i18n="dashboard_welcome"
+                    style="font-size: 2.2rem; margin-bottom: 10px;">
+                    مرحباً بك في لوحة التحكم</h1>
+                <p data-i18n="dashboard_subtitle" style="color: var(--color-silver);">تتبع طلباتك وتواصل مع الزبناء.</p>
+            </header>
+
+        </div>
+
+        <!-- MONETIZATION: Upgrade to Pro (Glopo-style) -->
+        <section class="pro-upgrade-banner glass-card"
+            style="margin-top: 50px; padding: 40px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%); border: 1px solid rgba(251, 191, 36, 0.3); display: flex; align-items: center; justify-content: space-between; gap: 30px; position: relative; overflow: hidden;">
+            <div class="pro-badge-glow"
+                style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);">
+            </div>
+
+            <div style="flex: 2; text-align: right;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span
+                        style="background: var(--color-accent); color: white; padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 800;">ARTISAN
+                        PRO</span>
+                    <h2 style="font-size: 1.8rem;">طور الحساب ديالك وطلع الأرباح!</h2>
+                </div>
+                <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 1rem;"><i
+                            class="fas fa-check-circle" style="color: #fbbf24;"></i> شارة "موثوق" (Verified Badge)</li>
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 1rem;"><i
+                            class="fas fa-check-circle" style="color: #fbbf24;"></i> الأولوية في نتائج البحث (Top Rank)
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 1rem;"><i
+                            class="fas fa-check-circle" style="color: #fbbf24;"></i> 0% عمولة على أول 5 خدمات</li>
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 1rem;"><i
+                            class="fas fa-check-circle" style="color: #fbbf24;"></i> دعم فني مخصص 24/7</li>
+                </ul>
+            </div>
+
+            <div
+                style="flex: 1; text-align: center; border-inline-start: 1px solid rgba(251, 191, 36, 0.2); padding-inline-start: 30px;">
+                <p style="color: var(--color-silver); font-size: 0.9rem; margin-bottom: 10px;">بـ فقط</p>
+                <h3 style="font-size: 2.2rem; color: #fbbf24; margin-bottom: 20px;">49 <small
+                        style="font-size: 1rem; color: var(--color-silver);">د.م/شهر</small></h3>
+                <button class="btn btn-accent"
+                    style="width: 100%; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: var(--color-dark-navy); font-weight: 800; border: none;">اشترك
+                    دابا</button>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section style="margin-top: 50px;">
+            <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 12px; font-size: 1.4rem;">
+                <i class="fas fa-bolt" style="color: var(--color-accent);"></i>
+                إجراءات سريعة
+            </h3>
+            <div class="quick-actions">
+                <a href="../pages/profile.html" class="quick-action-btn">
+                    <i class="fas fa-user"></i>
+                    <span>الملف الشخصي</span>
+                </a>
+                <a href="#" class="quick-action-btn">
+                    <i class="fas fa-toggle-on"></i>
+                    <span>تحديث التوفر</span>
+                </a>
+                <a href="#" class="quick-action-btn">
+                    <i class="fas fa-list"></i>
+                    <span>كل الطلبات</span>
+                </a>
+                <a href="#" class="quick-action-btn">
+                    <i class="fas fa-wallet"></i>
+                    <span>المحفظة</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Pending Requests -->
+        <section style="margin-top: 50px;">
+            <h3 style="margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-size: 1.4rem;">
+                <i class="fas fa-clock" style="color: var(--color-accent);"></i>
+                طلبات معلقة
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+                <!-- Request 1 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-avatar" style="background: #00D1B2;">ي.ع</div>
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 5px;">ياسين العلوي</h4>
+                            <p style="color: var(--color-silver); font-size: 0.85rem;">
+                                <i class="fas fa-map-marker-alt"></i> الدار البيضاء
+                            </p>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">منذ 15 دقيقة</span>
+                    </div>
+                    <div>
+                        <p style="color: var(--color-silver); font-size: 0.9rem;">
+                            <i class="fas fa-tools" style="color: var(--color-accent);"></i>
+                            صباغة غرفة نوم + صالون
+                        </p>
+                    </div>
+                    <div class="request-actions">
+                        <button class="btn btn-primary" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-check"></i> قبول
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-times"></i> رفض
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Request 2 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-avatar" style="background: #fbbf24;">ف.م</div>
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 5px;">فاطمة المنصوري</h4>
+                            <p style="color: var(--color-silver); font-size: 0.85rem;">
+                                <i class="fas fa-map-marker-alt"></i> الرباط
+                            </p>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">منذ ساعة</span>
+                    </div>
+                    <div>
+                        <p style="color: var(--color-silver); font-size: 0.9rem;">
+                            <i class="fas fa-tools" style="color: var(--color-accent);"></i>
+                            صباغة واجهة المنزل
+                        </p>
+                    </div>
+                    <div class="request-actions">
+                        <button class="btn btn-primary" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-check"></i> قبول
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-times"></i> رفض
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Request 3 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-avatar" style="background: #a855f7;">م.ب</div>
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 5px;">محمد البقالي</h4>
+                            <p style="color: var(--color-silver); font-size: 0.85rem;">
+                                <i class="fas fa-map-marker-alt"></i> مراكش
+                            </p>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--color-silver);">منذ 3 ساعات</span>
+                    </div>
+                    <div>
+                        <p style="color: var(--color-silver); font-size: 0.9rem;">
+                            <i class="fas fa-tools" style="color: var(--color-accent);"></i>
+                            صباغة شقة كاملة
+                        </p>
+                    </div>
+                    <div class="request-actions">
+                        <button class="btn btn-primary" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-check"></i> قبول
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-times"></i> رفض
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Earnings Chart -->
+        <section class="chart-container">
+            <h3 style="margin-bottom: 10px; display: flex; align-items: center; gap: 12px; font-size: 1.4rem;">
+                <i class="fas fa-chart-line" style="color: var(--color-accent);"></i>
+                الأرباح الأسبوعية
+            </h3>
+            <p style="color: var(--color-silver); font-size: 0.9rem; margin-bottom: 20px;">
+                إجمالي الأسبوع: <strong style="color: var(--color-accent);">7,850 د.م</strong>
+            </p>
+            <div class="chart-bars">
+                <div class="chart-bar" style="height: 60%;">
+                    <span class="chart-bar-value">950</span>
+                    <span class="chart-bar-label">الإثنين</span>
+                </div>
+                <div class="chart-bar" style="height: 80%;">
+                    <span class="chart-bar-value">1,200</span>
+                    <span class="chart-bar-label">الثلاثاء</span>
+                </div>
+                <div class="chart-bar" style="height: 70%;">
+                    <span class="chart-bar-value">1,050</span>
+                    <span class="chart-bar-label">الأربعاء</span>
+                </div>
+                <div class="chart-bar" style="height: 100%;">
+                    <span class="chart-bar-value">1,500</span>
+                    <span class="chart-bar-label">الخميس</span>
+                </div>
+                <div class="chart-bar" style="height: 90%;">
+                    <span class="chart-bar-value">1,350</span>
+                    <span class="chart-bar-label">الجمعة</span>
+                </div>
+                <div class="chart-bar" style="height: 75%;">
+                    <span class="chart-bar-value">1,100</span>
+                    <span class="chart-bar-label">السبت</span>
+                </div>
+                <div class="chart-bar" style="height: 50%;">
+                    <span class="chart-bar-value">700</span>
+                    <span class="chart-bar-label">الأحد</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reviews -->
+        <section style="margin-top: 50px;">
+            <h3 style="margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-size: 1.4rem;">
+                <i class="fas fa-star" style="color: #ffb300;"></i>
+                تقييمات حديثة
+            </h3>
+            <div>
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>أحمد الزهراوي</strong>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span style="margin-inline-start: 5px; color: var(--color-silver);">5.0</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--color-silver); font-size: 0.9rem;">
+                        خدمة ممتازة، التزام بالوقت ودقة في العمل. تبارك الله عليك أستاذ!
+                    </p>
+                    <span style="font-size: 0.75rem; color: var(--color-silver);">منذ يومين</span>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>سلمى بنعيسى</strong>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span style="margin-inline-start: 5px; color: var(--color-silver);">4.5</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--color-silver); font-size: 0.9rem;">
+                        الخدمة مزيانة بزاف، الدار ولات غزالة. شكراً على المجهود!
+                    </p>
+                    <span style="font-size: 0.75rem; color: var(--color-silver);">منذ 4 أيام</span>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>عمر الفاسي</strong>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span style="margin-inline-start: 5px; color: var(--color-silver);">5.0</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--color-silver); font-size: 0.9rem;">
+                        محترف في شغلو، نصحني بألوان مناسبة والنتيجة فاقت التوقعات. الله يبارك!
+                    </p>
+                    <span style="font-size: 0.75rem; color: var(--color-silver);">منذ أسبوع</span>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

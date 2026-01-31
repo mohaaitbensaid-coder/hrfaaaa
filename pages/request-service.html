@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRFA.MA - طلب خدمة جديذة</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body style="background: var(--color-dark-navy);">
+
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="container" style="padding-top: 120px; padding-bottom: 60px; max-width: 800px;">
+        <div class="glass-card" data-aos="fade-up">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 10px;" data-i18n="request_service_title">طلب خدمة جديدة
+                </h1>
+                <p style="color: var(--color-silver);" data-i18n="request_service_subtitle">اشرح لينا شنو محتاج بالظبط
+                    باش الحرفيين يعطيوك عروض.</p>
+            </div>
+
+            <form id="request-service-form" class="request-form">
+                <div class="input-group-row">
+                    <div class="input-group">
+                        <label data-i18n="service_category">نوع الخدمة</label>
+                        <select name="category" required>
+                            <option value="" disabled selected data-i18n="cat_placeholder">اختر التصنيف</option>
+                            <option value="plumbing" data-i18n="cat_plumbing">رصيص (Plomberie)</option>
+                            <option value="electricity" data-i18n="cat_electrician">تريسيان (Électricité)</option>
+                            <option value="painting" data-i18n="cat_painter">صباغ (Peinture)</option>
+                            <option value="carpentry" data-i18n="cat_carpenter">نجار (Menuiserie)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label data-i18n="job_description">وصف المشكل / الخدمة</label>
+                    <textarea name="description" rows="5" placeholder="مثلا: عندي فويت فـالروبيني ديال الكوزينة..."
+                        required
+                        style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; color: white;"></textarea>
+                </div>
+
+                <div class="input-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="input-group">
+                        <label data-i18n="budget_est">الميزانية التقديرية (د.م)</label>
+                        <input type="number" name="budget" placeholder="مثلا: 100" required>
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="city_label">المدينة</label>
+                        <select name="city" required>
+                            <option value="casablanca" data-i18n="city_casablanca">الدار البيضاء</option>
+                            <option value="rabat" data-i18n="city_rabat">الرباط</option>
+                            <option value="marrakech" data-i18n="city_marrakech">مراكش</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label data-i18n="upload_photos">صور المشكل (اختياري)</label>
+                    <div class="file-upload-zone"
+                        style="border: 2px dashed rgba(255,255,255,0.1); border-radius: 16px; padding: 40px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fas fa-cloud-upload-alt"
+                            style="font-size: 2rem; color: var(--color-accent); margin-bottom: 10px;"></i>
+                        <p style="font-size: 0.9rem; color: var(--color-silver);">كليكي هنا باش تزيد تصاور</p>
+                        <input type="file" multiple style="display: none;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <button type="submit" class="btn btn-accent" style="width: 100%; padding: 18px;"
+                        data-i18n="submit_request">نشر الطلب</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('request-service-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (typeof showToast === 'function') {
+                showToast('تم نشر طلبك بنجاح! عدي يبداو يوصلوك عروض قريبا.', 'success');
+            }
+            setTimeout(() => {
+                window.location.href = 'client-dashboard.html';
+            }, 2000);
+        });
+
+        // Simple visual feedback for file upload
+        const uploadZone = document.querySelector('.file-upload-zone');
+        uploadZone.addEventListener('click', () => uploadZone.querySelector('input').click());
+        uploadZone.querySelector('input').addEventListener('change', function () {
+            if (this.files.length > 0) {
+                uploadZone.querySelector('p').textContent = `تم اختيار ${this.files.length} صور`;
+                uploadZone.style.borderColor = 'var(--color-success)';
+            }
+        });
+    </script>
+</body>
+
+</html>

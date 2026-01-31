@@ -1,0 +1,149 @@
+/* Responsive Styles */
+
+/* Base container adjustment for smaller screens */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 15px;
+    }
+}
+
+/* Tablet and below */
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 2000;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 280px;
+    }
+
+    [dir="ltr"] .sidebar {
+        right: auto;
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+}
+
+/* Desktop - Hide sidebar by default, show on toggle */
+@media (min-width: 992px) {
+    .sidebar {
+        position: fixed;
+        right: 0;
+        top: var(--nav-height);
+        bottom: 0;
+        z-index: 2000;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 280px;
+    }
+
+    [dir="ltr"] .sidebar {
+        right: auto;
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    .navbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        display: none;
+        /* Default hidden on mobile unless we add a mobile menu later */
+    }
+
+    .hero-section {
+        padding: 120px 0 60px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-btns .btn {
+        width: 100%;
+    }
+
+    .features-grid,
+    .artisan-grid,
+    .stat-grid,
+    .roles-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .glass-card {
+        padding: 30px 20px;
+        max-width: 100% !important;
+    }
+
+    .role-card-glass {
+        padding: 40px 20px;
+        min-width: 100%;
+    }
+
+    .smart-search-bar {
+        flex-direction: column;
+        border-radius: 20px;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .smart-search-bar input,
+    .smart-search-bar select {
+        width: 100% !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border-radius: 12px !important;
+        padding: 12px 15px !important;
+    }
+
+    .search-btn-circle {
+        width: 100%;
+        border-radius: 12px;
+        height: 50px;
+    }
+
+    .history-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+    }
+}

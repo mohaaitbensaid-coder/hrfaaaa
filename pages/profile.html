@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي | HRFA.MA</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
+    <!-- SEO & Open Graph -->
+    <meta property="og:title" content="الملف الشخصي للحرفي | hrfa.ma">
+    <meta property="og:description" content="تصفح أعمال الحرفي، صور قبل وبعد، وتقييمات الزبناء.">
+    <meta property="og:type" content="profile">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .profile-header {
+            padding: 80px 0 40px;
+            background: linear-gradient(to bottom, var(--color-electric-blue), var(--color-dark-navy));
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .before-after-label {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="main-content">
+        <header class="profile-header"
+            style="background: linear-gradient(135deg, #06141B 0%, #11212D 100%); padding: 100px 0 60px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <div class="container text-center">
+                <div style="position: relative; display: inline-block; margin-bottom: 30px;">
+                    <img id="profile-img"
+                        src="https://ui-avatars.com/api/?name=Said+Painter&size=150&background=00D1B2&color=fff"
+                        style="width: 150px; height: 150px; border-radius: 50%; border: 6px solid rgba(0, 209, 178, 0.2); box-shadow: 0 0 30px rgba(0, 209, 178, 0.3);"
+                        alt="Artisan">
+                    <div
+                        style="position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; background: #00D1B2; border-radius: 50%; border: 3px solid #11212D; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h1 id="profile-name" style="font-size: 2.8rem; margin-bottom: 10px; font-weight: 800;">سعيد الصباغ</h1>
+                <p id="profile-specialty" class="text-silver"
+                    style="font-size: 1.3rem; margin-bottom: 35px; opacity: 0.8;">خبير صباغة وديكور</p>
+
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <button class="btn btn-whatsapp"
+                        style="padding: 15px 35px; font-size: 1.1rem; border-radius: 30px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);">
+                        <i class="fab fa-whatsapp" style="margin-inline-end: 10px;"></i> تواصل عبر واتساب
+                    </button>
+                    <button class="btn btn-primary"
+                        style="padding: 15px 35px; font-size: 1.1rem; border-radius: 30px; box-shadow: 0 10px 20px rgba(0, 168, 232, 0.2);">
+                        <i class="fas fa-phone" style="margin-inline-end: 10px;"></i> اتصل الآن
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container" style="padding: 60px 0;">
+            <!-- Portfolio Section -->
+            <section style="margin-bottom: 60px;">
+                <h2 class="quick-categories-title" data-i18n="portfolio_title">
+                    <i class="fas fa-images" style="color: var(--color-accent);"></i>
+                    معرض الأعمال (قبل وبعد)
+                </h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=400"
+                            alt="Work 1">
+                        <span class="before-after-label" data-i18n="after">بعد</span>
+                    </div>
+                    <div class="portfolio-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185138a04b9?auto=format&fit=crop&w=400"
+                            alt="Work 2">
+                        <span class="before-after-label" data-i18n="before">قبل</span>
+                    </div>
+                    <div class="portfolio-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1595844730298-b9f1ff41fb91?auto=format&fit=crop&w=400"
+                            alt="Work 3">
+                        <span class="before-after-label" data-i18n="after">بعد</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section>
+                <h2 class="quick-categories-title" data-i18n="reviews_title">
+                    <i class="fas fa-comment-dots" style="color: var(--color-accent);"></i>
+                    تقييمات الزبناء
+                </h2>
+                <div class="activity-list">
+                    <div class="glass-card" style="padding: 20px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>ياسين . ع</strong>
+                            <div style="color: #ffb300;">
+                                <i class="fas fa-star"></i> 5.0
+                            </div>
+                        </div>
+                        <p class="text-silver">خدمة ممتازة، التزام بالوقت دقة ف الخدمة. تبارك الله عليك أسي سعيد.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const artisanId = params.get('id');
+
+            const mockArtisans = {
+                1: { name: 'سعيد الصباغ', specialty: 'خبير صباغة وديكور', initials: 'SP', color: '00D1B2', portfolio: ['562259949-e8e7689d7828', '589939705384-5185138a04b9', '595844730298-b9f1ff41fb91'], review: 'خدمة ممتازة، التزام بالوقت دقة ف الخدمة. تبارك الله عليك أسي سعيد.' },
+                2: { name: 'أمين التريسيان', specialty: 'تريسيان محترف', initials: 'AE', color: 'fbbf24', portfolio: ['1621360446820-29000a6a4f72', '1558210850-21a00c639953', '1591405351990-eb834769a37c'], review: 'خدمة نقية بزاف، أمين تريسيان متمكن وعارف شغلو. شكراً لك.' },
+                3: { name: 'فاطمة النظافة', specialty: 'خبير تنظيف منازل', initials: 'FC', color: 'ff4757', portfolio: ['1581578736253-ab3d405f6d8c', '1527515637462-c903261a84c3', '15846226500cc-114d42020295'], review: 'فاطمة مخلات لينا الدار كتشعل، دقة في المواعيد و أمانة كبيرة.' },
+                4: { name: 'ياسين الرصايص', specialty: 'رصايص (Plombier)', initials: 'YP', color: '38bdf8', portfolio: ['1504281627-7472049e59d3', '1542013829-51dd33843f25', '1585213235281-90a604240409'], review: 'ياسين رصايص فالمستوى، جا في الوقت حل ليا المشكل ديال التسرب دغيا.' },
+                5: { name: 'حسن النجار', specialty: 'نجار عصري', initials: 'HW', color: 'a855f7', portfolio: ['1538627658010-0fc293043209', '1538627485203-0fc293043209', '1538627581903-0fc293043209'], review: 'حسن نجار فنان، صاوب ليا بلاكار موديرن كما بغيت. الله يعطيك الصحة.' },
+                6: { name: 'كريم الزليجي', specialty: 'معلم زليج وتارازو', initials: 'KT', color: 'ea580c', portfolio: ['1505373858-69df5154077c', '1584144491-9e266914ed0b', '1502444594-8164360a0f44'], review: 'كريم كيتقن الزليج، الدار ولات غزالة بفضل لمستو. برافو عليك.' }
+            };
+
+            if (artisanId && mockArtisans[artisanId]) {
+                const artisan = mockArtisans[artisanId];
+                document.getElementById('profile-name').textContent = artisan.name;
+                document.getElementById('profile-specialty').textContent = artisan.specialty;
+
+                const profileImg = document.getElementById('profile-img');
+                profileImg.src = `https://ui-avatars.com/api/?name=${artisan.initials}&background=${artisan.color}&color=fff&size=150`;
+
+                // Update Review
+                const reviewText = document.querySelector('.activity-list p');
+                if (reviewText) reviewText.textContent = artisan.review;
+
+                // Update Portfolio Images
+                const portfolioImgs = document.querySelectorAll('.portfolio-item img');
+                if (portfolioImgs.length === 3) {
+                    portfolioImgs[0].src = `https://images.unsplash.com/photo-${artisan.portfolio[0]}?auto=format&fit=crop&w=400`;
+                    portfolioImgs[1].src = `https://images.unsplash.com/photo-${artisan.portfolio[1]}?auto=format&fit=crop&w=400`;
+                    portfolioImgs[2].src = `https://images.unsplash.com/photo-${artisan.portfolio[2]}?auto=format&fit=crop&w=400`;
+                }
+
+                document.title = `${artisan.name} | hrfa.ma`;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

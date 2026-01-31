@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل زبون جديد | hrfa.ma</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body
+    style="background: radial-gradient(circle at top right, var(--color-electric-blue), var(--color-dark-navy)); min-height: 100vh;">
+
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <div
+        style="display: flex; flex: 1; align-items: center; justify-content: center; padding: 40px 20px; margin-top: 80px;">
+        <div class="glass-card" style="max-width: 500px; width: 100%;">
+            <i class="fas fa-circle-user form-header-icon client-header-icon"></i>
+            <h2 style="margin-bottom: 25px;" data-i18n="client_btn">تسجيل زبون جديد</h2>
+
+            <form id="client-register-form" style="text-align: start; width: 100%;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-silver);"
+                        data-i18n="full_name">الاسم الكامل</label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" name="full_name" class="input-with-icon" required>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-silver);"
+                        data-i18n="city">المدينة</label>
+                    <div class="input-group">
+                        <i class="fas fa-location-dot input-icon"></i>
+                        <select name="city" class="input-with-icon">
+                            <option value="casablanca">Casablanca</option>
+                            <option value="rabat">Rabat</option>
+                            <option value="marrakech">Marrakech</option>
+                            <option value="tanger">Tangier</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-silver);"
+                        data-i18n="email_label">البريد الإلكتروني</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" name="email" class="input-with-icon" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-silver);"
+                            data-i18n="pass_label">كلمة المرور</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" name="password" class="input-with-icon" required>
+                            <span class="password-toggle"><i class="fas fa-eye-slash"></i></span>
+                        </div>
+                    </div>
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-silver);"
+                            data-i18n="confirm_pass">تأكيد كلمة المرور</label>
+                        <div class="input-group">
+                            <i class="fas fa-shield-halved input-icon"></i>
+                            <input type="password" class="input-with-icon" required>
+                            <span class="password-toggle"><i class="fas fa-eye-slash"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;"
+                    data-i18n="register_submit">إنشاء الحساب</button>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="client-login.html"
+                        style="color: var(--color-silver); text-decoration: none; font-size: 0.9rem;"
+                        data-i18n="already_have_account">عندي حساب؟ تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

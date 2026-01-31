@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRFA.MA - نتائج البحث</title>
+    <meta name="description" content="تصفح قائمة المهنيين والحرفيين المتاحين في مدينتك. سباكة، كهرباء، صباغة والمزيد.">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <meta name="theme-color" content="#06141B">
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="search-layout container" style="display: flex; gap: 40px; padding-top: 120px;">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar glass-card"
+            style="width: 320px; height: fit-content; padding: 30px; position: sticky; top: 100px;">
+            <h2 style="margin-bottom: 30px; font-size: 1.5rem; text-align: right; font-weight: 800;"
+                data-i18n="filter_title">تصفية حسب المدينة</h2>
+
+            <div class="filter-group" style="margin-bottom: 35px; text-align: right;">
+                <label style="display: block; margin-bottom: 12px; color: var(--color-silver); font-weight: 600;"
+                    data-i18n="city_label">المدينة (فين نتا؟)</label>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <select id="city-filter"
+                        style="padding-inline-start: 15px; background: #11212D; border-radius: 10px;">
+                        <option value="" data-i18n="all_cities">كل المدن</option>
+                        <option value="casablanca" data-i18n="city_casablanca">الدار البيضاء</option>
+                        <option value="rabat" data-i18n="city_rabat">الرباط</option>
+                        <option value="marrakech" data-i18n="city_marrakech">مراكش</option>
+                        <option value="fes" data-i18n="city_fes">فاس</option>
+                        <option value="tangier" data-i18n="city_tangier">طنجة</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group" style="text-align: right;">
+                <label style="display: block; margin-bottom: 15px; color: var(--color-silver); font-weight: 600;"
+                    data-i18n="sort_label">ترتيب حسب الثمن</label>
+                <button class="btn btn-outline"
+                    style="width: 100%; justify-content: center; padding: 14px; border-radius: 10px; border-color: rgba(255,255,255,0.1); font-weight: 600;"
+                    data-i18n="price_low">
+                    الأرخص أولاً
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section style="flex: 1;">
+            <div class="search-bar-container" style="margin-bottom: 50px;">
+                <div class="input-group"
+                    style="box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-radius: 15px; overflow: hidden; background: var(--color-dark-navy);">
+                    <input type="text" id="artisan-search" placeholder="شنو هي الخدمة اللي كتقلب عليها؟"
+                        data-i18n-placeholder="search_placeholder"
+                        style="padding: 20px 60px 20px 20px; font-size: 1.1rem; border: none; background: transparent;">
+                    <i class="fas fa-search"
+                        style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--color-accent); font-size: 1.3rem;"></i>
+                </div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid rgba(255,255,255,0.03); padding-bottom: 20px;">
+                <h1 style="font-size: 1.8rem; font-weight: 800;" data-i18n="results_title">نتائج البحث</h1>
+                <div class="results-meta"
+                    style="background: rgba(0, 168, 232, 0.1); padding: 8px 20px; border-radius: 30px; border: 1px solid rgba(0, 168, 232, 0.2);">
+                    <span id="artisan-count"
+                        style="font-weight: 800; color: var(--color-accent); font-size: 1.2rem;">0</span>
+                    <span data-i18n="artisan_count" style="color: var(--color-silver); margin-inline-start: 5px;">حرفي
+                        متاح</span>
+                </div>
+            </div>
+
+            <div class="artisan-grid" id="artisan-grid-container">
+                <!-- Data will be loaded via JS -->
+                <div class="loading-skeleton">
+                    <p data-i18n="loading">جاري التحميل...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JS Files -->
+    <script src="../js/i18n.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get('cat');
+            const cityParam = params.get('city');
+            const queryParam = params.get('q');
+
+            // Set initial filter values if present in URL
+            if (cityParam) document.getElementById('city-filter').value = cityParam;
+            if (queryParam) document.getElementById('artisan-search').value = queryParam;
+
+            const allArtisans = [
+                { id: 1, full_name: 'سعيد الصباغ', city: 'الدار البيضاء', cat: 'painter', rating: '5.0', color: '00D1B2' },
+                { id: 2, full_name: 'أمين التريسيان', city: 'الرباط', cat: 'electrician', rating: '4.9', color: 'fbbf24' },
+                { id: 3, full_name: 'فاطمة النظافة', city: 'مراكش', cat: 'cleaner', rating: '4.8', color: 'ff4757' },
+                { id: 4, full_name: 'ياسين الرصايص', city: 'طنجة', cat: 'plumbing', rating: '4.7', color: '38bdf8' },
+                { id: 5, full_name: 'حسن النجار', city: 'فاس', cat: 'carpenter', rating: '4.9', color: 'a855f7' },
+                { id: 6, full_name: 'كريم الزليجي', city: 'أكادير', cat: 'tiler', rating: '4.6', color: 'ea580c' },
+                { id: 7, full_name: 'محمد الصباغ', city: 'الدار البيضاء', cat: 'painter', rating: '4.5', color: '0fb9b1' },
+                { id: 8, full_name: 'عزيز النجار', city: 'مراكش', cat: 'carpenter', rating: '4.8', color: '8854d0' },
+                { id: 9, full_name: 'ليلى تبريد', city: 'الرباط', cat: 'hvac', rating: '4.9', color: '06b6d4' },
+                { id: 10, full_name: 'عمر بناء', city: 'طنجة', cat: 'masonry', rating: '4.7', color: '94a3b8' },
+                { id: 11, full_name: 'خالد ألمنيوم', city: 'القنيطرة', cat: 'aluminum', rating: '4.6', color: 'adafa0' }
+            ];
+
+            const cityMap = {
+                'casablanca': 'الدار البيضاء',
+                'rabat': 'الرباط',
+                'marrakech': 'مراكش',
+                'fes': 'فاس',
+                'tangier': 'طنجة',
+                'agadir': 'أكادير',
+                'kenitra': 'القنيطرة'
+            };
+
+            let currentSort = null;
+
+            function filterAndRender() {
+                const searchTerm = document.getElementById('artisan-search').value.toLowerCase();
+                const cityValue = document.getElementById('city-filter').value;
+                const cityArabic = cityMap[cityValue];
+
+                let filtered = [...allArtisans];
+
+                // 1. Filter by Category
+                if (category) {
+                    filtered = filtered.filter(a => a.cat === category);
+                }
+
+                // 2. Filter by Search Term
+                if (searchTerm) {
+                    filtered = filtered.filter(a =>
+                        a.full_name.toLowerCase().includes(searchTerm) ||
+                        a.city.toLowerCase().includes(searchTerm)
+                    );
+                }
+
+                // 3. Filter by City
+                if (cityValue) {
+                    filtered = filtered.filter(a => a.city === cityArabic);
+                }
+
+                // 4. Sort
+                if (currentSort === 'price') {
+                    // Sorting by rating as a demonstration of sorting capability
+                    filtered.sort((a, b) => parseFloat(a.rating) - parseFloat(b.rating));
+                }
+
+                if (window.renderArtisans) {
+                    window.renderArtisans(filtered);
+                }
+            }
+
+            // Small delay to allow main.js to init
+            setTimeout(filterAndRender, 100);
+
+            document.getElementById('artisan-search').addEventListener('input', filterAndRender);
+            document.getElementById('city-filter').addEventListener('change', filterAndRender);
+
+            // Simple Price Sorting
+            document.querySelector('[data-i18n="price_low"]').addEventListener('click', function () {
+                currentSort = 'price';
+                this.classList.add('active-sort');
+                this.style.borderColor = 'var(--color-accent)';
+                filterAndRender();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
